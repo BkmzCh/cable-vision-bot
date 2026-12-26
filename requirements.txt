@@ -1,0 +1,9 @@
+google-genai
+python-dotenv
+Pillow
+SQLAlchemy
+python-telegram-bot[job-queue]>=20.0
+pandas
+openpyxl
+fpdf2
+python-docx==1.1.2

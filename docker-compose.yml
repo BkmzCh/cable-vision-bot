@@ -1,0 +1,18 @@
+services:
+  telegram_gemini_bot:
+    build: .
+    container_name: cable_analyzer_bot
+    restart: always
+    env_file:
+      - .env
+    volumes:
+      # 1. Персистентное хранение базы данных
+      - bot_data:/app/data
+      
+      # 2. Живое монтирование файлов для редактирования без пересборки контейнера
+      - ./system_prompt.txt:/app/system_prompt.txt
+      - ./TTF:/app/TTF
+
+volumes:
+  bot_data:
+    name: cable_analyzer_data
